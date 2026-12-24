@@ -9,21 +9,21 @@
 
 ## Eroarea 2
 
-- Pași de reproducere și date folosite
-- Rezultat observat
-- Rezultat așteptat
-- Fișier, componentă și cauză
-- Modificare efectuată
-- Retestare și rezultat
+- Selectează o categorie din dropdown (ex. `Transport`), introdu un text în căutare, apoi apasă `Resetează`.
+- Se golește doar câmpul de căutare, iar categoria selectată rămâne activă.
+- Se golesc atât căutarea, cât și categoria, iar catalogul revine la starea inițială (`Rezultate (6)`).
+- `src/Catalog.jsx` (`Catalog`) — funcția `reset()` apela doar `setQuery('')`.
+- Adăugat `setCategory('')` în `reset()`.
+- După filtrare și click pe `Resetează`, apar din nou toate serviciile.
 
 ## Eroarea 3
 
-- Pași de reproducere și date folosite
-- Rezultat observat
-- Rezultat așteptat
-- Fișier, componentă și cauză
-- Modificare efectuată
-- Retestare și rezultat
+- Deschide fișa unui serviciu cu taxa `0` (ex. `Confirmarea domiciliului` la `/servicii/domiciliu`).
+- Taxa apare ca `Nespecificată`.
+- Taxa `0` se afișează `Gratuit`.
+- `src/Details.jsx` (`Details`) — expresia ternară afișa `'Nespecificată'` când `service.fee` era `0`.
+- Schimbat afișarea în `service.fee === 0 ? 'Gratuit' : service.fee + ' lei'`.
+- Pe `/servicii/domiciliu` apare `Gratuit`, iar pe `/servicii/permis` apare `180 lei`.
 
 ## Servicii favorite
 - Componente create sau modificate
