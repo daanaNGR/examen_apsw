@@ -1,8 +1,10 @@
-import React from 'react'
+﻿import React from 'react'
 import { Link, NavLink, Routes, Route } from 'react-router-dom'
 import { Landmark } from 'lucide-react'
 import Catalog from './Catalog'
 import Details from './Details'
+import Favorites from './Favorites'
+import { FavoritesProvider, useFavorites } from './FavoritesContext'
 
 function Guide() {
   return <>
@@ -16,13 +18,16 @@ function Guide() {
   </>
 }
 
-export default function App() {
+function Layout() {
+  const { favoriteIds } = useFavorites()
+
   return <>
     <header>
       <div className="wrap bar">
         <Link className="brand" to="/"><Landmark size={32}/>Civic</Link>
         <nav>
           <NavLink to="/" end>Servicii</NavLink>
+          <NavLink to="/favorite">Favorite ({favoriteIds.length})</NavLink>
           <NavLink to="/ghid">Ghid</NavLink>
         </nav>
       </div>
@@ -30,6 +35,7 @@ export default function App() {
     <main className="wrap">
       <Routes>
         <Route path="/" element={<Catalog />} />
+        <Route path="/favorite" element={<Favorites />} />
         <Route path="/ghid" element={<Guide />} />
         <Route path="/servicii/:id" element={<Details />} />
         <Route path="*" element={<><h1>Pagină inexistentă</h1><Link to="/">Înapoi la servicii</Link></>} />
@@ -37,4 +43,12 @@ export default function App() {
     </main>
     <footer className="wrap">Civic • Portal guvernamental fictiv pentru exerciții didactice. Toate datele sunt simulate.</footer>
   </>
+}
+
+export default function App() {
+  return (
+    <FavoritesProvider>
+      <Layout />
+    </FavoritesProvider>
+  )
 }
